@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FileOrganiser</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🗂️✨ SortForge</h1>
+            <p>Organize your files locally by date, no upload required</p>
+        </header>
+
+        <div id="selectFolder" class="section">
+            <button id="pickFolderBtn" class="primary-btn">Select Folder to Organize</button>
+            <p class="info">Your files stay on your device. Nothing is uploaded.</p>
+            <div class="warning-box">
+                <strong>⚠️ Folder Restrictions</strong>
+                <p>Due to browser security, you cannot select:</p>
+                <ul>
+                    <li>Downloads folder</li>
+                    <li>Desktop folder</li>
+                    <li>Documents folder</li>
+                    <li>System folders</li>
+                </ul>
+                <p><strong>Tip:</strong> Create a new folder (e.g., "MyFiles") elsewhere and copy your files there first.</p>
+            </div>
+        </div>
+
+        <div id="scanning" class="section hidden">
+            <div class="loader"></div>
+            <p>Scanning files...</p>
+        </div>
+
+        <div id="grouping" class="section hidden">
+            <h2>File Groups by Date</h2>
+            <p class="info" id="groupingInfo">Review and rename groups before organizing</p>
+            <div id="groupsList"></div>
+            <div class="actions">
+                <button id="organizeBtn" class="primary-btn">Organize Files</button>
+                <button id="cancelBtn" class="secondary-btn">Cancel</button>
+            </div>
+        </div>
+
+        <div id="organizing" class="section hidden">
+            <div class="loader"></div>
+            <p id="progressText">Organizing files...</p>
+        </div>
+
+        <div id="complete" class="section hidden">
+            <div class="success-icon">✓</div>
+            <h2>Organization Complete!</h2>
+            <p id="summaryText"></p>
+            <div class="actions">
+                <button id="startOverBtn" class="primary-btn">Organize Another Folder</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
